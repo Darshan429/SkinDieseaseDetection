@@ -84,26 +84,26 @@ const PatientForm = ({ onBack }) => {
         <div className="max-w-4xl mx-auto">
           <button
             onClick={() => setPrediction(null)}
-            className="text-gray-600 hover:text-gray-900 mb-6 flex items-center"
+            className="link-muted mb-6 flex items-center"
           >
             ← New Consultation
           </button>
 
-          <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+          <div className="card">
             <h2 className="text-3xl font-bold text-gray-900 mb-6">Your Results</h2>
             <PredictionCard prediction={prediction} showSaveButton={false} />
 
             <div className="mt-6 grid md:grid-cols-2 gap-4">
               <button
                 onClick={() => alert('Result saved to your records')}
-                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors flex items-center justify-center"
+                className="btn-primary w-full flex items-center justify-center"
               >
                 <CheckCircle className="w-5 h-5 mr-2" />
                 Save This Result
               </button>
               <button
                 onClick={handleContactSpecialist}
-                className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg transition-colors flex items-center justify-center"
+                className="btn-secondary w-full flex items-center justify-center"
               >
                 <Mail className="w-5 h-5 mr-2" />
                 Contact Specialist
@@ -125,7 +125,7 @@ const PatientForm = ({ onBack }) => {
           ← Back
         </button>
 
-        <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+        <div className="card">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">Patient Information</h2>
 
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -138,9 +138,7 @@ const PatientForm = ({ onBack }) => {
                   type="text"
                   value={formData.fullName}
                   onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent ${
-                    validationErrors.fullName ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`input ${validationErrors.fullName ? 'border-red-500' : ''}`}
                   placeholder="John Doe"
                 />
                 {validationErrors.fullName && (
@@ -156,9 +154,7 @@ const PatientForm = ({ onBack }) => {
                   type="number"
                   value={formData.age}
                   onChange={(e) => setFormData({ ...formData, age: e.target.value })}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent ${
-                    validationErrors.age ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`input ${validationErrors.age ? 'border-red-500' : ''}`}
                   placeholder="30"
                   min="1"
                   max="120"
@@ -177,9 +173,7 @@ const PatientForm = ({ onBack }) => {
                 <select
                   value={formData.gender}
                   onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent ${
-                    validationErrors.gender ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                  className={`input ${validationErrors.gender ? 'border-red-500' : ''}`}
                 >
                   <option value="">Select gender</option>
                   <option value="male">Male</option>
@@ -199,7 +193,7 @@ const PatientForm = ({ onBack }) => {
                   type="text"
                   value={formData.contact}
                   onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="input"
                   placeholder="phone or email"
                 />
               </div>
@@ -212,7 +206,7 @@ const PatientForm = ({ onBack }) => {
               <textarea
                 value={formData.symptoms}
                 onChange={(e) => setFormData({ ...formData, symptoms: e.target.value })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                className="input"
                 rows="4"
                 placeholder="Describe your symptoms, when they started, and any relevant details..."
               />
@@ -238,7 +232,7 @@ const PatientForm = ({ onBack }) => {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 text-white font-semibold py-3 rounded-lg transition-colors flex items-center justify-center"
+              className="w-full btn-secondary disabled:bg-gray-400 flex items-center justify-center"
             >
               {isLoading ? (
                 <>

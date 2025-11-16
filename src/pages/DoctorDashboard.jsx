@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { AlertCircle } from "lucide-react";
 import ImageUploadZone from "../components/ImageUploadZone";
 import PredictionTable from "../components/PredictionTable";
 import { MOCK_PREDICTIONS } from "../MockData";
@@ -113,12 +114,12 @@ const DoctorDashboard = ({ doctorId, onLogout }) => {
   return (
     <div className="min-h-screen p-4 md:p-8">
       <div className="max-w-7xl mx-auto">
-        <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 mb-8">
+        <div className="card mb-8">
           <div className="flex justify-between items-center mb-6">
             <h1 className="text-3xl font-bold text-gray-900">Doctor Dashboard</h1>
             <button
               onClick={onLogout}
-              className="px-4 py-2 text-gray-600 hover:text-gray-900 font-medium"
+              className="btn-outline"
             >
               Logout
             </button>
@@ -142,7 +143,7 @@ const DoctorDashboard = ({ doctorId, onLogout }) => {
           )}
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+        <div className="card">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Recent Predictions</h2>
           <PredictionTable predictions={predictions} />
         </div>

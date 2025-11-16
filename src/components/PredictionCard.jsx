@@ -4,14 +4,14 @@ import { CheckCircle } from "lucide-react"; // ✅ <-- Add this
 
 const PredictionCard = ({ prediction, onSave, showSaveButton }) => {
   return (
-    <div className="mt-6 bg-gradient-to-br from-white to-blue-50 rounded-xl shadow-lg p-6 border border-blue-100">
+    <div className="mt-6 card">
       <div className="flex items-start justify-between mb-4">
         <div>
           <h3 className="text-2xl font-bold text-gray-900 mb-2">
             {prediction.disease}
           </h3>
           <div className="flex items-center">
-            <div className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold">
+            <div className="badge">
               Confidence: {prediction.confidence.toFixed(1)}%
             </div>
           </div>
@@ -42,7 +42,7 @@ const PredictionCard = ({ prediction, onSave, showSaveButton }) => {
         {showSaveButton && onSave && (
           <button
             onClick={onSave}
-            className="w-full mt-4 px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors flex items-center justify-center"
+            className="w-full mt-4 btn bg-brand-accent hover:bg-brand-accent-dark text-white flex items-center justify-center"
           >
             <CheckCircle className="w-5 h-5 mr-2" />
             Save to Records

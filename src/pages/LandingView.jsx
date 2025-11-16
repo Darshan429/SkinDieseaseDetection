@@ -6,7 +6,7 @@ const MOCK_MODE = true;
 const LandingView = ({ onRoleSelect }) => {
   return (
     <div className="flex items-center justify-center min-h-screen p-4">
-      <div className="max-w-2xl w-full bg-white rounded-2xl shadow-xl p-8 md:p-12">
+      <div className="max-w-2xl w-full card">
         <div className="text-center mb-8">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Skin Disease Detection
@@ -25,7 +25,7 @@ const LandingView = ({ onRoleSelect }) => {
         <div className="grid md:grid-cols-2 gap-6">
           <button
             onClick={() => onRoleSelect('doctor')}
-            className="group flex flex-col items-center justify-center p-8 bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            className="group flex flex-col items-center justify-center p-8 btn-primary rounded-xl shadow-card hover:shadow-xl transition-all duration-300 transform hover:scale-105"
           >
             <Stethoscope className="w-16 h-16 mb-4" />
             <span className="text-2xl font-bold">Doctor</span>
@@ -34,7 +34,7 @@ const LandingView = ({ onRoleSelect }) => {
 
           <button
             onClick={() => onRoleSelect('patient')}
-            className="group flex flex-col items-center justify-center p-8 bg-gradient-to-br from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+            className="group flex flex-col items-center justify-center p-8 btn-secondary rounded-xl shadow-card hover:shadow-xl transition-all duration-300 transform hover:scale-105"
           >
             <User className="w-16 h-16 mb-4" />
             <span className="text-2xl font-bold">Patient / Normal User</span>

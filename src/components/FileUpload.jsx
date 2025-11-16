@@ -28,7 +28,7 @@ const FileUpload = ({ onFileSelect }) => {
 
   return (
     <div>
-      <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center">
+      <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center bg-gray-50">
         {preview ? (
           <img src={preview} alt="Preview" className="max-h-48 mx-auto rounded" />
         ) : (
@@ -42,7 +42,7 @@ const FileUpload = ({ onFileSelect }) => {
         type="file"
         onChange={handleChange}
         accept="image/*"
-        className="mt-2 w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+        className="mt-2 w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-brand-secondary/10 file:text-brand-secondary-dark hover:file:bg-brand-secondary/20"
       />
     </div>
   );

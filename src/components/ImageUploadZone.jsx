@@ -70,7 +70,7 @@ const ImageUploadZone = ({ onPredict, isLoading }) => {
         onDragOver={handleDrag}
         onDrop={handleDrop}
         className={`relative border-2 border-dashed rounded-xl p-8 transition-colors ${
-          dragActive ? 'border-blue-500 bg-blue-50' : 'border-gray-300 bg-gray-50'
+          dragActive ? 'border-brand-primary bg-blue-50' : 'border-gray-300 bg-gray-50'
         }`}
       >
         {preview ? (
@@ -112,7 +112,7 @@ const ImageUploadZone = ({ onPredict, isLoading }) => {
         <button
           onClick={handlePredict}
           disabled={isLoading}
-          className="mt-4 w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-semibold py-3 rounded-lg transition-colors flex items-center justify-center"
+          className="mt-4 w-full btn-primary disabled:bg-gray-400 flex items-center justify-center"
         >
           {isLoading ? (
             <>

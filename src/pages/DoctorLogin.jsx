@@ -2,10 +2,10 @@
 const DoctorLogin = ({ auth, setAuth, onLogin, onBack }) => {
   return (
     <div className="flex items-center justify-center min-h-screen p-4">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8">
+      <div className="max-w-md w-full card">
         <button
           onClick={onBack}
-          className="text-gray-600 hover:text-gray-900 mb-6 flex items-center"
+          className="link-muted mb-6 flex items-center"
         >
           ← Back
         </button>
@@ -23,7 +23,7 @@ const DoctorLogin = ({ auth, setAuth, onLogin, onBack }) => {
               type="email"
               value={auth.email}
               onChange={(e) => setAuth({ ...auth, email: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="input"
               placeholder="doctor@hospital.com"
             />
           </div>
@@ -36,14 +36,14 @@ const DoctorLogin = ({ auth, setAuth, onLogin, onBack }) => {
               type="password"
               value={auth.password}
               onChange={(e) => setAuth({ ...auth, password: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="input"
               placeholder="••••••••" required
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition-colors"
+            className="w-full btn-primary"
           >
             Login
           </button>
@@ -61,7 +61,7 @@ const DoctorLogin = ({ auth, setAuth, onLogin, onBack }) => {
 
           <button
             onClick={() => onLogin(true)}
-            className="w-full mt-6 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-3 rounded-lg transition-colors"
+            className="w-full mt-6 btn-outline"
           >
             Continue as Demo Doctor
           </button>
@@ -71,4 +71,4 @@ const DoctorLogin = ({ auth, setAuth, onLogin, onBack }) => {
   );
 };
 
-export default DoctorLogin; 
+export default DoctorLogin;
